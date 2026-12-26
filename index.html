@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Chandra Tamta</title>
+<meta name="claude:search" content="Video editor portfolio for Deep Chandra Tamta, built like an editing timeline. Drag the timeline to scrub a showreel, throw around a curved wall of every video, slice the page with a razor tool, filter and watch finished ads, reels and AI films with sound, and cut a five-shot reel of your own. Bold coral, wine, amber and pink colour fields.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--coral:#ff6242;--wine:#2e0814;--wine2:#4d1525;--amber:#ffb938;--pink:#ffc9cf;--pale:#fff1ea}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--wine);color:var(--wine);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anybody,"Arial Black",sans-serif;font-weight:900;line-height:.9;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(38px,6.4vw,92px);font-stretch:85%;text-wrap:balance}p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}.dark :focus-visible,dialog :focus-visible{outline-color:#fff}
+.band{padding:clamp(56px,8vw,120px) max(4vw,16px)}.dark{background:var(--wine);color:var(--pale)}
+.pill{min-height:46px;padding:0 20px;border-radius:8px;background:var(--wine);color:#fff;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+/* hero */
+#top{background:var(--coral);height:100svh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+nav{display:flex;justify-content:flex-end;gap:26px;padding:18px max(4vw,16px);font-weight:700}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{display:grid;grid-template-columns:1fr auto 1fr;gap:3vw;align-items:center;padding:0 max(4vw,16px)}
+h1{font-size:min(7.4vw,21svh);line-height:.86}h1 span{display:block;font-stretch:62%;transition:font-stretch .45s cubic-bezier(.2,1.4,.4,1)}h1 span.on{font-stretch:104%}h1 span.on:nth-child(2){font-stretch:80%}
+.mon{position:relative;height:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--wine);box-shadow:0 0 0 8px var(--wine)}.mon video{width:100%;height:100%;object-fit:cover}
+.side{max-width:340px;justify-self:start}.side .role{font:800 clamp(22px,2.3vw,36px)/1.05 Anybody,sans-serif;font-stretch:90%}
+.now{margin:22px 0 20px;min-height:76px}.now b{display:block;font-size:20px}
+.tl{position:relative;background:var(--wine);margin-top:26px;height:176px}
+.strip{height:100%;overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x;user-select:none}.strip::-webkit-scrollbar{display:none}.strip:active{cursor:grabbing}
+.reel{position:relative;height:100%;margin:0 50vw;width:var(--w);background:linear-gradient(var(--wine2),var(--wine2)) 0 72px/100% 1px no-repeat,linear-gradient(var(--wine2),var(--wine2)) 0 120px/100% 1px no-repeat}
+.reel i{position:absolute;top:0;font:600 13px/24px Figtree;color:var(--pink);border-left:1px solid var(--pink);padding-left:6px;height:18px}
+.clip{position:absolute;height:44px;border-radius:5px;overflow:hidden;background:var(--c);display:flex;align-items:center;gap:7px;font:700 13px/1.1 Figtree;color:var(--wine);padding-right:6px;transition:height .15s}
+.clip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.clip img{height:100%;width:30px;object-fit:cover}.clip.on{box-shadow:0 0 0 3px #fff;z-index:1}
+.head{position:absolute;left:50%;top:-26px;bottom:0;width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;z-index:2}.head:before{content:"";position:absolute;left:-9px;top:16px;border:10.5px solid transparent;border-top:14px solid #fff}
+#top{transition:background-color .3s}.mon{transition:transform .25s ease-out;will-change:transform}
+nav button{padding:8px 0;font-weight:700;border-bottom:3px solid}
+/* ramp */
+.ramp{background:var(--pink);overflow:hidden;padding:clamp(26px,4vw,60px) 0;content-visibility:auto;contain-intrinsic-size:auto none auto 420px}
+.ramp div{display:flex;gap:.28em;align-items:center;width:max-content;white-space:nowrap;font:900 clamp(58px,11vw,178px)/1.08 Anybody,sans-serif;font-stretch:66%;letter-spacing:-.02em;will-change:transform}
+.ramp img{height:.86em;width:1.5em;object-fit:cover;border-radius:.1em}.ramp div+div{color:var(--coral);filter:brightness(.72) saturate(1.3)}
+/* wall */
+#wall{position:relative;height:100svh;min-height:560px;background:var(--wine);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;content-visibility:auto;contain-intrinsic-size:auto none auto 100svh}
+#wall.grab{cursor:grabbing}.sky{position:absolute;inset:0;perspective:900px;transform-style:flat}
+.cell{position:absolute;left:50%;top:50%;border-radius:10px;overflow:hidden;background:var(--wine2);will-change:transform;backface-visibility:hidden}.cell img,.cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sign{position:absolute;left:max(4vw,16px);bottom:max(4vw,16px);background:var(--coral);color:var(--wine);padding:22px 24px 20px;border-radius:12px;max-width:min(560px,calc(100% - 32px));pointer-events:none}.sign h2{font-size:clamp(34px,4.6vw,66px)}.sign p{margin-top:10px}
+/* razor */
+.kit{position:fixed;right:8px;top:50%;translate:0 -50%;z-index:6;display:grid;gap:6px;padding:6px;border-radius:12px;background:var(--wine);box-shadow:0 0 0 2px var(--pale)}
+.kit button[hidden]{display:none!important}
+.kit button{width:46px;height:46px;border-radius:8px;color:var(--pale);display:grid;place-items:center}.kit button[aria-pressed=true]{background:var(--amber);color:var(--wine)}.kit button:hover:not([aria-pressed=true]){background:var(--wine2)}.kit svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.kit :focus-visible{outline-color:#fff}
+.raz,.raz *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 0v36' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M18 0v36' stroke='%232e0814' stroke-width='2'/%3E%3Cpath d='M9 10h18v14l-9 5-9-5z' fill='%23ffb938' stroke='%232e0814' stroke-width='2'/%3E%3C/svg%3E") 18 18,crosshair!important}
+.piece{position:absolute!important;margin:0!important;transition:transform .5s cubic-bezier(.2,1.5,.4,1);z-index:1}.piece>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important}
+.slash{position:fixed;height:4px;width:200vmax;margin:-2px 0 0 -100vmax;background:#fff;z-index:7;pointer-events:none}
+.more{margin:22px auto 0;background:var(--coral);color:var(--wine);min-height:56px;padding:0 28px;font-size:19px}.more[hidden]{display:none}
+/* numbers */
+.nums{display:grid;grid-template-columns:1.55fr 1fr;gap:4vw;align-items:end}.big{background:url(wall.jpg) 30% 40%/900px;-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.06em}
+.n1{font-size:clamp(120px,27vw,440px);font-stretch:70%;line-height:.8}.n2{font-size:clamp(76px,13vw,210px);font-stretch:70%;line-height:.85}.nums div>div+div .big{background-position:88% 78%}.nums p{font-size:clamp(18px,1.9vw,27px);font-weight:700;margin-top:10px}.nums div>div+div{margin-top:4vw}
+/* work */
+.bins{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}.bins button{min-height:46px;padding:0 17px;border-radius:8px;background:var(--wine2);color:#fff}.bins button[aria-pressed=true]{background:var(--c);color:var(--wine)}.bins small{opacity:.75;font-size:14px;margin-left:5px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
+.tile{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--wine2);text-align:left;color:#fff}.tile.x{grid-column:span 2;grid-row:span 2}.tile.end.w{grid-column:span 2;aspect-ratio:auto;min-height:170px;font-size:clamp(28px,4vw,60px)}.tile.end{background:var(--coral);color:var(--wine);padding:14px;display:flex;align-items:end;text-decoration:none;font:800 clamp(19px,1.9vw,28px)/1 Anybody,sans-serif;font-stretch:80%}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.tile:hover video{transform:scale(1.06)}
+.tile span{position:absolute;inset:auto 0 0;padding:60px 12px 11px;background:linear-gradient(transparent,rgba(46,8,20,.92));font-size:14px;font-weight:400;line-height:1.3}.tile b{display:block;font-size:15px}.tile.x span{font-size:17px;padding:90px 18px 16px}.tile.x b{font-size:22px}
+/* cut */
+#cut{background:var(--amber)}.bench{display:grid;grid-template-columns:minmax(0,1fr) min(30vw,340px);gap:5vw;margin-top:34px;align-items:start}
+.tray{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.tray button{aspect-ratio:9/14;border-radius:7px;overflow:hidden;position:relative}.tray img,.slots img{width:100%;height:100%;object-fit:cover}.tray button:hover{transform:translateY(-4px)}.tray button.used{opacity:.32}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:26px 0 18px;background:var(--wine);padding:8px;border-radius:10px}.slots button{height:92px;border-radius:5px;overflow:hidden;background:var(--wine2);color:var(--pink);font-size:15px}.slots .live{box-shadow:0 0 0 3px #fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .alt{background:none;box-shadow:inset 0 0 0 2px var(--wine);color:var(--wine)}
+.screen{aspect-ratio:9/16;border-radius:14px;background:var(--wine);box-shadow:0 0 0 8px var(--wine);overflow:hidden;position:relative;color:var(--pink);display:grid;place-items:center;text-align:center}.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.screen p{padding:30px}
+.lead{font-size:clamp(18px,1.5vw,22px);max-width:36em;margin-top:18px}
+/* career */
+#career{background:var(--pink)}.yrs{position:relative;margin-top:44px;display:grid;gap:8px}.scale{display:grid;grid-template-columns:repeat(5,1fr);font-weight:700;border-bottom:2px solid var(--wine)}
+.job{margin-left:var(--l);width:var(--s);background:var(--b);border-radius:9px;padding:15px 16px;min-height:84px}.job b{display:block;font:800 clamp(17px,2vw,30px)/1.05 Anybody,sans-serif;font-stretch:80%;margin-bottom:5px}
+.know{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;margin-top:60px}.know h3{font:800 28px/1.1 Anybody,sans-serif;font-stretch:88%;margin:0 0 18px}.apps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.apps div{font-size:14px;line-height:1.25}.apps b{display:grid;place-items:center;aspect-ratio:1;border-radius:18%;background:var(--wine);color:var(--b);font:800 clamp(20px,2.6vw,38px)/1 Anybody,sans-serif;margin-bottom:8px}
+/* contact */
+#contact{background:var(--coral)}#contact h2{font-size:clamp(46px,10.5vw,170px);font-stretch:70%}.mail{display:inline-block;font-size:clamp(20px,3.6vw,54px);font-weight:700;margin:34px 0 26px;text-underline-offset:.16em;text-decoration-thickness:3px;overflow-wrap:anywhere}
+footer{margin-top:60px;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;border-top:2px solid var(--wine);padding-top:16px}
+dialog{border:0;padding:0;background:var(--wine);color:#fff;border-radius:16px;max-width:96vw;max-height:96dvh;overflow:hidden}dialog::backdrop{background:rgba(46,8,20,.88)}
+.play{display:grid;grid-template-columns:auto 270px}.play video{height:min(88dvh,854px);max-width:min(100%,60vw);aspect-ratio:9/16;background:#000;object-fit:contain}.play.land video{height:auto;width:58vw;aspect-ratio:16/9}.meta{padding:24px;display:flex;flex-direction:column;gap:10px}.meta h3{font:800 27px/1.05 Anybody,sans-serif;font-stretch:85%;margin:0}.meta .acts{margin-top:auto}.meta .pill{background:var(--wine2);padding:0 15px}.meta .pill:last-child{background:var(--coral);color:var(--wine)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tray{grid-template-columns:repeat(5,1fr)}.apps{grid-template-columns:repeat(3,1fr)}.side .now{min-height:96px}}
+@media(max-width:640px),(max-aspect-ratio:1.15){.stage{grid-template-columns:auto 1fr;grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:end}h1{grid-column:1/-1;font-size:min(16.5vw,9.4svh)}.mon{height:100%;max-height:43svh;align-self:center;margin:0 0 0 8px}.side{align-self:center;padding-left:6px}.side .role{font-size:21px}.now{margin:14px 0}.now b{font-size:17px}}
+@media(max-width:640px){.opt{display:none}nav{font-size:15px}.kit{top:auto;bottom:10px;translate:none;grid-auto-flow:column}.athero .kit{display:none}.sign{padding:16px 18px;bottom:auto;top:16px}nav{justify-content:space-between;gap:14px;padding-block:8px}#top{min-height:600px}
+.pill{padding:0 13px;font-size:15px}.big{background-size:560px}.tl{height:172px}
+.nums,.know,.bench{grid-template-columns:minmax(0,1fr)}.n1{font-size:41vw}.n2{font-size:29vw}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bench{gap:30px}.screen{width:62%;justify-self:center;order:-1}.tray{grid-template-columns:repeat(4,1fr)}.slots button{height:80px;font-size:13px}
+.job{margin-left:0;width:100%;min-height:0}.scale{display:none}.play{grid-template-columns:minmax(0,1fr)}.play video,.play.land video{width:100%;height:auto;max-width:none;max-height:66dvh}.meta{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header id="top"><nav aria-label="Main"><a href="#work">Work</a><a href="#cut">Cut a reel</a><a href="#career" class="opt">Career</a><a href="#contact">Contact</a><button type="button" data-razor>Slice this page</button></nav>
+<div class="stage"><h1><span class="on">Deep</span> <span>Chandra</span> <span>Tamta</span></h1>
+<div class="mon"><video id="montage" src="montage.mp4" poster="i/50.jpg" width="540" height="960" muted playsinline preload="auto" aria-label="Showreel of edited work"></video></div>
+<div class="side"><p class="role">Senior video editor in Surat</p><div class="now"><b id="nb"></b><span id="nt"></span></div><div class="acts"><button class="pill" id="full">Watch with sound</button><button class="pill alt" id="pp" aria-pressed="false">Pause</button></div></div></div>
+<div class="tl"><div class="strip" id="strip" tabindex="0" role="slider" aria-label="Scrub the showreel" aria-valuemin="0" aria-valuenow="0"><div class="reel" id="reel"></div></div><div class="head"></div></div></header>
+<main>
+<section class="band dark nums"><div><div class="big n1">15K+</div><p>videos edited</p></div><div><div><div class="big n2">100+</div><p>brands worked with</p></div><div><div class="big n2">4.5</div><p>years in the edit</p></div></div></section>
+<section class="ramp" aria-label="Kinds of editing"><div id="ra"></div><div id="rb"></div></section>
+<section id="wall" tabindex="0" aria-label="Wall of every video. Arrow keys move it, Enter plays the one in the middle."><div class="sky" id="sky"></div><div class="sign"><h2 id="wh">All of them. Throw the wall.</h2><p>Drag any way you like. Click one to play it.</p></div></section>
+<section class="band dark" id="work"><h2>Press any one. Sound on.</h2><div class="bins" id="bins" role="group" aria-label="Filter work"></div><div class="grid" id="grid"></div><button class="pill more" id="more" style="display:flex"></button></section>
+<section class="band" id="cut"><h2>Your turn. Cut a five-shot reel.</h2><p class="lead">Pick five shots in the order you want them, then play your cut. Click a shot on the timeline to take it out.</p>
+<div class="bench"><div><div class="tray" id="tray"></div><div class="slots" id="slots"></div><div class="acts"><button class="pill" id="playcut">Play my cut</button><button class="pill alt" id="shuffle">Shuffle</button><button class="pill alt" id="clear">Clear</button></div></div>
+<div class="screen"><p id="hint"></p><video id="cutv" width="360" height="640" muted playsinline hidden aria-label="Your cut"></video></div></div></section>
+<section class="band" id="career"><h2>From VFX desk to senior editor</h2>
+<div class="yrs"><div class="scale"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+<div class="job" style="--l:0;--s:60%;--b:#fff"><b>Monal Digital</b>VFX and editing, 2022 to 2025</div><div class="job" style="--l:60%;--s:20%;--b:var(--amber)"><b>Surat Updates</b>Video editor, 2025 to 2026</div><div class="job" style="--l:80%;--s:20%;--b:var(--coral)"><b>Urban Media</b>Senior video editor, 2026 to now</div></div>
+<div class="know"><div><h3>Tools</h3><div class="apps" id="apps"></div></div><div><h3>Training</h3><p class="lead" style="margin:0">B.Sc. in Animation, MAAC Dehradun. Reels, podcasts, motion graphics and VFX since.</p></div></div></section>
+<section class="band" id="contact"><h2>Got footage? Send it over.</h2><a class="mail" href="mailto:tamtadeepchand@gmail.com">tamtadeepchand@gmail.com</a><div class="acts"><button class="pill" data-copy="tamtadeepchand@gmail.com">Copy email</button><a class="pill alt" href="tel:+917417491761">+91 74174 91761</a><a class="pill alt" href="https://wa.me/917417491761">WhatsApp</a></div>
+<footer><span>Deep Chandra Tamta</span><span>Surat, Gujarat</span><span>All footage belongs to its owners.</span></footer></section>
+</main>
+<div class="kit" role="toolbar" aria-label="Edit tools"><button id="sel" aria-pressed="true" aria-label="Select tool, V" title="Select (V)"><svg viewBox="0 0 24 24"><path d="M6 3l13 9-6 1.4L10 20z"/></svg></button><button id="raz" aria-pressed="false" aria-label="Razor tool, C" title="Razor (C)"><svg viewBox="0 0 24 24"><path d="M5 4h14v11l-7 5-7-5zM12 8v5"/></svg></button><button id="undo" aria-label="Undo last slice" title="Undo (Ctrl+Z)" hidden><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 010 10h-3"/></svg></button></div>
+<dialog id="dlg" closedby="any" aria-labelledby="dt"><div class="play" id="play"><video id="dv" controls playsinline></video><div class="meta"><h3 id="dt"></h3><p id="db"></p><p id="dc"></p><div class="acts"><button class="pill" id="prev">Previous</button><button class="pill" id="next">Next</button><button class="pill" id="close">Close</button></div></div></div></dialog>
+<script>
+{
+const W=[{"id": 3, "c": "Product films", "t": "Saree and kundan set", "d": 25, "land": false},
+{"id": 2, "c": "Product films", "t": "Ruby necklace close-ups", "d": 27, "land": false},
+{"id": 6, "c": "Product films", "t": "Emerald four-panel reel", "d": 18, "land": false},
+{"id": 11, "c": "Product films", "t": "Bridal jewellery look", "d": 27, "land": false},
+{"id": 16, "c": "Product films", "t": "Half-price diamond look sale", "d": 36, "land": false},
+{"id": 0, "c": "Product films", "t": "More bangles offer", "d": 25, "land": false},
+{"id": 14, "c": "Product films", "t": "Bridal hair accessories", "d": 26, "land": false},
+{"id": 50, "c": "Product films", "t": "Smoke and red bottle", "d": 23, "land": false},
+{"id": 53, "c": "Product films", "t": "Poolside in purple", "d": 16, "land": false},
+{"id": 59, "c": "Product films", "t": "Black bottle and whisky", "d": 18, "land": false},
+{"id": 63, "c": "Product films", "t": "Black bottle at night", "d": 23, "land": false},
+{"id": 51, "c": "Product films", "t": "Violet fragrance", "d": 19, "land": false},
+{"id": 100, "c": "Product films", "t": "Price comparison, light set", "d": 16, "land": false},
+{"id": 101, "c": "Product films", "t": "Price comparison, framed", "d": 16, "land": false},
+{"id": 34, "c": "Motion graphics", "t": "Four-month growth story", "d": 40, "land": false},
+{"id": 38, "c": "Motion graphics", "t": "4x ROAS explainer", "d": 65, "land": false},
+{"id": 40, "c": "Motion graphics", "t": "Four-step dashboard", "d": 65, "land": false},
+{"id": 42, "c": "Motion graphics", "t": "Home decor case study", "d": 29, "land": false},
+{"id": 41, "c": "Motion graphics", "t": "Presenter and funnel", "d": 59, "land": false},
+{"id": 65, "c": "Skits and stories", "t": "Husband and wife thriller", "d": 80, "land": false},
+{"id": 66, "c": "Skits and stories", "t": "Mafia noir", "d": 26, "land": true},
+{"id": 43, "c": "Skits and stories", "t": "Revenue surgery", "d": 22, "land": false},
+{"id": 32, "c": "Skits and stories", "t": "The breakup", "d": 79, "land": false},
+{"id": 22, "c": "Skits and stories", "t": "CCTV office prank", "d": 18, "land": false},
+{"id": 29, "c": "Skits and stories", "t": "Eight bangles a day", "d": 54, "land": false},
+{"id": 118, "c": "Skits and stories", "t": "Bedding seller skit", "d": 55, "land": false},
+{"id": 48, "c": "Skits and stories", "t": "Coworker sale meme", "d": 10, "land": false},
+{"id": 74, "c": "AI films", "t": "Grime monster vs cleaner", "d": 40, "land": false},
+{"id": 68, "c": "AI films", "t": "Craftsmanship", "d": 24, "land": false},
+{"id": 69, "c": "AI films", "t": "Vinyl and gold", "d": 10, "land": false},
+{"id": 73, "c": "AI films", "t": "Varmala", "d": 21, "land": false},
+{"id": 70, "c": "AI films", "t": "Evening gown and diamonds", "d": 18, "land": false},
+{"id": 18, "c": "UGC ads", "t": "Diamond look bracelets", "d": 43, "land": false},
+{"id": 77, "c": "UGC ads", "t": "Desk-side chocolate pitch", "d": 51, "land": false},
+{"id": 47, "c": "UGC ads", "t": "Perfume review outdoors", "d": 42, "land": false},
+{"id": 132, "c": "UGC ads", "t": "Reversible tops", "d": 17, "land": false},
+{"id": 109, "c": "UGC ads", "t": "Checked bedding makeover", "d": 38, "land": false},
+{"id": 67, "c": "UGC ads", "t": "Behind the celebrity saree", "d": 50, "land": false},
+{"id": 79, "c": "Fashion and home", "t": "Papa ka mood booster", "d": 28, "land": false},
+{"id": 121, "c": "Fashion and home", "t": "Slow morning sale film", "d": 24, "land": false},
+{"id": 139, "c": "Fashion and home", "t": "Leopard scarf shoot", "d": 41, "land": false},
+{"id": 1, "c": "Product films", "t": "Emerald ear cuff and necklace", "d": 30, "land": false},
+{"id": 4, "c": "Product films", "t": "Hair accessories at half price", "d": 48, "land": false},
+{"id": 5, "c": "Product films", "t": "Hair accessories, clean cut", "d": 48, "land": false},
+{"id": 7, "c": "Product films", "t": "Ruby four-panel reel", "d": 20, "land": false},
+{"id": 8, "c": "Product films", "t": "Gold chains, worn", "d": 34, "land": false},
+{"id": 9, "c": "Product films", "t": "Layered gold necklaces", "d": 21, "land": false},
+{"id": 10, "c": "Product films", "t": "Hand harness in grey", "d": 35, "land": false},
+{"id": 12, "c": "Product films", "t": "Kundan bangles on silk", "d": 25, "land": false},
+{"id": 13, "c": "Product films", "t": "Stone bangles in hand", "d": 33, "land": false},
+{"id": 15, "c": "UGC ads", "t": "Hair accessories, presented", "d": 34, "land": false},
+{"id": 17, "c": "UGC ads", "t": "Mirror talk, slim chain", "d": 44, "land": false},
+{"id": 19, "c": "UGC ads", "t": "Mangalsutra story, hook 1", "d": 47, "land": false},
+{"id": 20, "c": "UGC ads", "t": "Mangalsutra story, hook 2", "d": 42, "land": false},
+{"id": 21, "c": "UGC ads", "t": "Mangalsutra story, hook 3", "d": 44, "land": false},
+{"id": 23, "c": "Skits and stories", "t": "The jewellery box, hook 1", "d": 46, "land": false},
+{"id": 24, "c": "Skits and stories", "t": "The jewellery box, hook 2", "d": 48, "land": false},
+{"id": 25, "c": "Skits and stories", "t": "How much are these, hook 1", "d": 41, "land": false},
+{"id": 26, "c": "Skits and stories", "t": "How much are these, hook 2", "d": 38, "land": false},
+{"id": 27, "c": "Skits and stories", "t": "Bangles for the wedding", "d": 44, "land": false},
+{"id": 28, "c": "Skits and stories", "t": "Eight bangles a day, hook 2", "d": 58, "land": false},
+{"id": 30, "c": "Skits and stories", "t": "Ordering on the phone", "d": 25, "land": false},
+{"id": 31, "c": "Skits and stories", "t": "The GRC room", "d": 21, "land": false},
+{"id": 33, "c": "Skits and stories", "t": "The Gen Z intern", "d": 89, "land": false},
+{"id": 35, "c": "Motion graphics", "t": "Consistent monthly growth", "d": 35, "land": false},
+{"id": 36, "c": "Motion graphics", "t": "Catalogue growth breakdown", "d": 45, "land": false},
+{"id": 37, "c": "Motion graphics", "t": "Recovered account case", "d": 41, "land": false},
+{"id": 39, "c": "Motion graphics", "t": "Fifteen to forty lakhs", "d": 39, "land": false},
+{"id": 44, "c": "Skits and stories", "t": "Black Friday crash meme", "d": 10, "land": false},
+{"id": 45, "c": "Skits and stories", "t": "Sale poster meme", "d": 10, "land": false},
+{"id": 46, "c": "UGC ads", "t": "A cute handbag", "d": 47, "land": false},
+{"id": 49, "c": "UGC ads", "t": "Buy two get one", "d": 13, "land": false},
+{"id": 52, "c": "Product films", "t": "The embrace", "d": 21, "land": false},
+{"id": 54, "c": "Product films", "t": "Green bottle in the trees", "d": 18, "land": false},
+{"id": 55, "c": "Product films", "t": "Pool and shower", "d": 21, "land": false},
+{"id": 56, "c": "Product films", "t": "White shirt, close", "d": 18, "land": false},
+{"id": 57, "c": "Product films", "t": "Amber and whisky", "d": 18, "land": false},
+{"id": 58, "c": "Product films", "t": "Morning in the garden", "d": 27, "land": false},
+{"id": 60, "c": "Product films", "t": "White dress, green bottle", "d": 21, "land": false},
+{"id": 61, "c": "Product films", "t": "Night drive", "d": 17, "land": false},
+{"id": 62, "c": "Product films", "t": "Purple dress, white bottle", "d": 17, "land": false},
+{"id": 64, "c": "Product films", "t": "A drink and a phone call", "d": 20, "land": false},
+{"id": 71, "c": "AI films", "t": "The bride", "d": 18, "land": false},
+{"id": 72, "c": "AI films", "t": "The groom", "d": 24, "land": false},
+{"id": 75, "c": "UGC ads", "t": "Protein chocolate, hook 1", "d": 36, "land": false},
+{"id": 76, "c": "UGC ads", "t": "Protein chocolate, hook 2", "d": 34, "land": false},
+{"id": 78, "c": "Fashion and home", "t": "Running in the park", "d": 24, "land": false},
+{"id": 80, "c": "Fashion and home", "t": "Toy car afternoon", "d": 24, "land": false},
+{"id": 81, "c": "Fashion and home", "t": "Play zone", "d": 25, "land": false},
+{"id": 82, "c": "UGC ads", "t": "Swag from my mamu", "d": 26, "land": false},
+{"id": 83, "c": "UGC ads", "t": "Papa ka tee, hook 1", "d": 30, "land": false},
+{"id": 84, "c": "UGC ads", "t": "Papa ka tee, hook 2", "d": 30, "land": false},
+{"id": 85, "c": "UGC ads", "t": "Papa ka tee, hook 3", "d": 31, "land": false},
+{"id": 86, "c": "UGC ads", "t": "Dadu dadi tee, hook 1", "d": 28, "land": false},
+{"id": 87, "c": "UGC ads", "t": "Dadu dadi tee, hook 2", "d": 29, "land": false},
+{"id": 88, "c": "UGC ads", "t": "Dadu dadi tee, hook 3", "d": 30, "land": false},
+{"id": 89, "c": "UGC ads", "t": "Nani's house, hook 1", "d": 27, "land": false},
+{"id": 90, "c": "UGC ads", "t": "Nani's house, hook 2", "d": 28, "land": false},
+{"id": 91, "c": "UGC ads", "t": "Nani's house, hook 3", "d": 28, "land": false},
+{"id": 92, "c": "UGC ads", "t": "From a mom, hook 1", "d": 28, "land": false},
+{"id": 93, "c": "UGC ads", "t": "From a mom, hook 2", "d": 30, "land": false},
+{"id": 94, "c": "UGC ads", "t": "From a mom, hook 3", "d": 30, "land": false},
+{"id": 95, "c": "Fashion and home", "t": "Co-ord sets, sofa jump", "d": 32, "land": false},
+{"id": 96, "c": "Fashion and home", "t": "Co-ord sets, flash cuts", "d": 19, "land": false},
+{"id": 97, "c": "Fashion and home", "t": "Tee combo, unfolded", "d": 17, "land": false},
+{"id": 98, "c": "Fashion and home", "t": "Co-ord sets with mom", "d": 22, "land": false},
+{"id": 99, "c": "Fashion and home", "t": "Tee combo on the bed", "d": 13, "land": false},
+{"id": 102, "c": "Product films", "t": "Price comparison, glow set", "d": 20, "land": false},
+{"id": 103, "c": "Product films", "t": "Price comparison, hands on", "d": 29, "land": false},
+{"id": 104, "c": "Product films", "t": "Bottle reveal by the door", "d": 21, "land": false},
+{"id": 105, "c": "Product films", "t": "Unboxing five", "d": 29, "land": false},
+{"id": 106, "c": "UGC ads", "t": "Seen on the feed", "d": 48, "land": false},
+{"id": 107, "c": "UGC ads", "t": "Wrapped in bedding", "d": 20, "land": false},
+{"id": 108, "c": "UGC ads", "t": "Care way too much", "d": 40, "land": false},
+{"id": 110, "c": "UGC ads", "t": "Bedroom glow-up", "d": 38, "land": false},
+{"id": 111, "c": "UGC ads", "t": "Pink frill bedding", "d": 38, "land": false},
+{"id": 112, "c": "Fashion and home", "t": "Dotted quilt nap", "d": 24, "land": false},
+{"id": 113, "c": "Fashion and home", "t": "White bedding set", "d": 28, "land": false},
+{"id": 114, "c": "Fashion and home", "t": "Reading in bed", "d": 29, "land": false},
+{"id": 115, "c": "Fashion and home", "t": "Cosy green quilt", "d": 29, "land": false},
+{"id": 116, "c": "Fashion and home", "t": "Green quilt, top down", "d": 16, "land": false},
+{"id": 117, "c": "Fashion and home", "t": "Sunday in bed", "d": 11, "land": false},
+{"id": 119, "c": "Skits and stories", "t": "Soft bedding skit", "d": 48, "land": false},
+{"id": 120, "c": "Skits and stories", "t": "Eight-piece skit", "d": 30, "land": false},
+{"id": 122, "c": "Fashion and home", "t": "Bed on the lawn", "d": 25, "land": false},
+{"id": 123, "c": "UGC ads", "t": "Hotel-look bedroom", "d": 44, "land": false},
+{"id": 124, "c": "UGC ads", "t": "Just dropped, hook 1", "d": 19, "land": false},
+{"id": 125, "c": "UGC ads", "t": "Just dropped, hook 2", "d": 21, "land": false},
+{"id": 126, "c": "UGC ads", "t": "Just dropped, hook 3", "d": 20, "land": false},
+{"id": 127, "c": "UGC ads", "t": "Shopping warning, hook 1", "d": 23, "land": false},
+{"id": 128, "c": "UGC ads", "t": "Shopping warning, hook 2", "d": 24, "land": false},
+{"id": 129, "c": "UGC ads", "t": "Shopping warning, hook 3", "d": 25, "land": false},
+{"id": 130, "c": "UGC ads", "t": "Reversible tops, hook 1", "d": 22, "land": false},
+{"id": 131, "c": "UGC ads", "t": "Reversible tops, hook 2", "d": 19, "land": false},
+{"id": 133, "c": "UGC ads", "t": "Out on this, hook 1", "d": 21, "land": false},
+{"id": 134, "c": "UGC ads", "t": "Out on this, hook 2", "d": 20, "land": false},
+{"id": 135, "c": "UGC ads", "t": "Out on this, hook 3", "d": 22, "land": false},
+{"id": 136, "c": "UGC ads", "t": "Everyday fix, hook 1", "d": 64, "land": false},
+{"id": 137, "c": "UGC ads", "t": "Everyday fix, hook 2", "d": 62, "land": false},
+{"id": 138, "c": "UGC ads", "t": "Everyday fix, hook 3", "d": 62, "land": false},
+{"id": 140, "c": "Fashion and home", "t": "Date night", "d": 28, "land": false},
+{"id": 141, "c": "Fashion and home", "t": "Morning rush", "d": 32, "land": false}],M=[50,3,34,65,74,53,38,6,43,68,79,63,118,2,40,69,139,16,32,59];
+const C={'Product films':'#ffc9cf','Motion graphics':'#ffb938','Skits and stories':'#ff6242','AI films':'#fff1ea','UGC ads':'#ff9d7d','Fashion and home':'#f58fa6'};
+const $=i=>document.getElementById(i),by=Object.fromEntries(W.map(w=>[w.id,w])),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HC=['#ff6242','#ffb938','#ffc9cf','#ff8f6b','#fff1ea'];
+const say=(p)=>p&&p.catch(()=>{});
+// hero timeline
+const PX=95,L=1.6,T=M.length*L,row={'Product films':0,'Fashion and home':0,'AI films':1,'Skits and stories':1,'Motion graphics':2,'UGC ads':2};
+const mv=$('montage'),strip=$('strip'),reel=$('reel'),names=document.querySelectorAll('h1 span');
+reel.style.setProperty('--w',T*PX+'px');strip.setAttribute('aria-valuemax',Math.round(T));
+reel.innerHTML=M.map((id,i)=>{const w=by[id];return `<div class="clip" style="left:${i*L*PX}px;width:${L*PX-3}px;top:${27+row[w.c]*48}px;--c:${C[w.c]}"><img src="i/${id}.jpg" alt="" draggable="false"><span>${w.t}</span></div>`}).join('')+Array.from({length:Math.ceil(T/4)},(_,i)=>`<i style="left:${i*4*PX}px">${i*4}s</i>`).join('');
+const clips=reel.querySelectorAll('.clip');let cur=-1,playing=false,held=calm,idle,want=null;
+const show=t=>{const i=Math.min(M.length-1,Math.max(0,Math.floor(t/L+.001)));if(i===cur)return;clips[cur]?.classList.remove('on');cur=i;clips[i].classList.add('on');const w=by[M[i]];$('top').style.backgroundColor=HC[i%HC.length];$('nb').textContent=w.t;$('nt').textContent=w.c;names.forEach((n,k)=>n.classList.toggle('on',k===i%3));strip.setAttribute('aria-valuenow',Math.round(t));strip.setAttribute('aria-valuetext',w.t+', '+w.c)};
+const label=()=>{$('pp').textContent=held?'Play':'Pause'};
+const go=()=>{if(held)return;playing=true;say(mv.play())},stop=()=>{playing=false;mv.pause();clearTimeout(idle)};
+const seek=()=>{if(want!==null&&!mv.seeking){mv.currentTime=want;want=null}};mv.addEventListener('seeked',seek);
+const mon=document.querySelector('.mon'),bigs=document.querySelectorAll('.big');let ls=0,sk=0,mx=0,my=0,ly=scrollY,sv=0,rx=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tick=()=>{if(playing){strip.scrollLeft=mv.currentTime*PX;show(mv.currentTime)}
+if(!calm){const x=strip.scrollLeft;sk+=((playing?0:Math.max(-16,Math.min(16,(x-ls)*.35)))-sk)*.18;ls=x;
+if(scrollY<innerHeight)mon.style.transform=`perspective(900px) rotateY(${(mx*14).toFixed(1)}deg) rotateX(${(-my*9).toFixed(1)}deg) skewX(${(-sk).toFixed(1)}deg)`;
+const dy=scrollY-ly;ly=scrollY;sv+=(dy-sv)*.14;if(Math.abs(sv)>.05){rx+=sv;const st=1+Math.min(.5,Math.abs(sv)/90),k=Math.max(-22,Math.min(22,sv*.5)),h=$('ra').scrollWidth/2;
+const m=((rx*1.4)%h+h)%h;$('ra').style.transform=`translateX(${-m}px) skewX(${-k}deg) scaleY(${st})`;$('rb').style.transform=`translateX(${m-h}px) skewX(${k}deg) scaleY(${st})`;
+bigs.forEach((b,i)=>b.style.backgroundPosition=`${30+i*29}% ${40+scrollY*.05}%`)}
+if(wallOn)fly()}requestAnimationFrame(tick)};
+mv.addEventListener('ended',()=>{if(playing){mv.currentTime=0;say(mv.play())}});
+strip.addEventListener('scroll',()=>{if(playing)return;const t=Math.min(T-.05,strip.scrollLeft/PX);want=t;seek();show(t);clearTimeout(idle);if(!held&&!drag)idle=setTimeout(go,1600)});
+let drag=null;strip.addEventListener('pointerdown',e=>{stop();if(e.pointerType==='mouse'){drag=[e.clientX,strip.scrollLeft];strip.setPointerCapture(e.pointerId)}});
+strip.addEventListener('pointermove',e=>{if(drag)strip.scrollLeft=drag[1]-(e.clientX-drag[0])});
+const drop=()=>{drag=null;clearTimeout(idle);if(!held)idle=setTimeout(go,1600)};strip.addEventListener('pointerup',drop);strip.addEventListener('pointercancel',()=>{drag=null});
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
+strip.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();stop();strip.scrollLeft=(cur+d)*L*PX+8}});
+let wallOn=false,fly=()=>{};
+$('pp').onclick=()=>{held=!held;held?stop():go();label()};label();show(0);requestAnimationFrame(tick);
+const heroIO=new IntersectionObserver(([e])=>{document.body.classList.toggle('athero',e.intersectionRatio>.3);e.isIntersecting?go():stop()},{threshold:[0,.3]});heroIO.observe($('top'));
+// work
+const bins=['All work',...Object.keys(C)],big=new Set([34,50,74,65,3,68]);let bin=bins[0],list=W;
+const order=[34,3,65,50,38,18,74,66,6,53,29,79,42,22,68,139,2,43,63,77,40,69,11,132,32,100,59,109,73,118,16,121,70,47,0,41,51,67,14,48,101];const rank=w=>{const i=order.indexOf(w.id);return i<0?100+(w.id*37)%W.length:i};W.sort((a,b)=>rank(a)-rank(b));let all=false;
+const playIO=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:s})=>{if(s){if(!v.src){v.poster=v.dataset.poster;v.src=v.dataset.src}if(!calm)say(v.play())}else v.pause()}),{rootMargin:'80px'});
+const draw=()=>{playIO.disconnect();const home=bin===bins[0];list=home?W:W.filter(w=>w.c===bin);const seen=home&&!all?list.slice(0,41):list;$('more').hidden=!home||all;$('more').textContent=`Show all ${W.length} videos`;
+$('bins').innerHTML=bins.map(b=>`<button aria-pressed="${b===bin}" data-b="${b}" style="--c:${C[b]||'#fff'}">${b}<small>${b===bins[0]?W.length:W.filter(w=>w.c===b).length}</small></button>`).join('');
+$('grid').innerHTML=seen.map((w,i)=>`<button class="tile${bin===bins[0]&&big.has(w.id)?' x':''}" data-i="${i}"><video data-src="p/${w.id}.mp4" data-poster="i/${w.id}.jpg" width="360" height="640" muted loop playsinline preload="none"></video><span><b>${w.t}</b>${w.c}</span></button>`).join('')+(home?`<a class="tile end${all?' w':''}" href="#contact">Your video goes here</a>`:'');;
+$('grid').querySelectorAll('video').forEach(v=>playIO.observe(v))};
+$('more').onclick=()=>{all=true;draw();$('grid').children[41].focus({preventScroll:true})};
+$('bins').onclick=e=>{const b=e.target.closest('button');if(b){bin=b.dataset.b;draw();$('bins').querySelector('[aria-pressed=true]').focus()}};
+// player
+const dlg=$('dlg'),dv=$('dv');let at=0;
+const open=i=>{at=(i+list.length)%list.length;const w=list[at];$('play').classList.toggle('land',w.land);dv.poster=`i/${w.id}.jpg`;dv.src=`v/${w.id}.mp4`;$('dt').textContent=w.t;$('db').textContent=w.c;$('dc').textContent=`${Math.round(w.d)} seconds`;if(!dlg.open){stop();dlg.showModal()}say(dv.play())};
+$('grid').onclick=e=>{const b=e.target.closest('button.tile');if(b)open(+b.dataset.i)};
+const openId=id=>{if(bin!==bins[0]){bin=bins[0];draw()}open(W.indexOf(by[id]))};
+$('full').onclick=()=>openId(M[cur]);
+$('prev').onclick=()=>open(at-1);$('next').onclick=()=>open(at+1);$('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load();if(scrollY<innerHeight*.6)go()});
+if(!('closedBy' in HTMLDialogElement.prototype))dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+// your cut
+const P=[50,34,74,3,65,53,38,6,43,68,79,63,139,16],cv=$('cutv');let cut=[74,3,34],run=-1,timer;
+const halt=()=>{clearTimeout(timer);run=-1;cv.pause();cv.hidden=true},paint=()=>{
+$('tray').innerHTML=P.map(id=>`<button data-id="${id}" class="${cut.includes(id)?'used':''}" aria-label="Add ${by[id].t}"><img src="i/${id}.jpg" alt=""></button>`).join('');
+$('slots').innerHTML=Array.from({length:5},(_,i)=>cut[i]?`<button data-i="${i}" class="${i===run?'live':''}" aria-label="Remove ${by[cut[i]].t}"><img src="i/${cut[i]}.jpg" alt=""></button>`:`<button disabled>Shot ${i+1}</button>`).join('');
+$('hint').textContent=cut.length<5?`${5-cut.length} more ${cut.length===4?'shot':'shots'} to go`:'Ready. Press play.';$('playcut').textContent=run>=0?'Stop':'Play my cut'};
+const shot=i=>{run=i;cv.hidden=false;cv.src=`p/${cut[i]}.mp4`;say(cv.play());paint();cv.onplaying=()=>{clearTimeout(timer);timer=setTimeout(()=>shot((run+1)%cut.length),1300)}};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.id;halt();cut=cut.includes(id)?cut.filter(x=>x!==id):cut.length<5?[...cut,id]:cut;paint()};
+$('slots').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){halt();cut.splice(+b.dataset.i,1);paint()}};
+$('playcut').onclick=()=>{if(run>=0){halt();paint()}else if(cut.length)shot(0)};
+$('shuffle').onclick=()=>{halt();cut=[...P].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]);shot(0)};$('clear').onclick=()=>{halt();cut=[];paint()};
+const cutIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&run>=0){halt();paint()}});cutIO.observe($('cut'));
+$('apps').innerHTML=[['Pr','Premiere Pro','#ffb938'],['Ae','After Effects','#ffc9cf'],['Ps','Photoshop','#ff6242'],['Dv','DaVinci Resolve','#ffc9cf'],['Fc','Final Cut Pro','#ff6242'],['Cl','Claude (AI)','#ffb938']].map(([a,n,c])=>`<div><b style="--b:${c}">${a}</b>${n}</div>`).join('');
+document.querySelector('[data-copy]').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy email',2000)};
+// what the edits are
+const kinds=[['Product films',50],['Motion graphics',38],['Skits',65],['AI films',74],['UGC ads',18],['Fashion',139],['Reels',79],['Podcasts',41],['VFX',68],['Memes',48]],half=a=>{const h=a.map(([k,id])=>`<span>${k}</span><img src="i/${id}.jpg" alt="" loading="lazy">`).join('');return h+h};
+$('ra').innerHTML=half(kinds.slice(0,5));$('rb').innerHTML=half(kinds.slice(5));
+// wall of everything: a curved plane that wraps in both directions
+{const wall=$('wall'),sky=$('sky'),n=W.length;$('wh').textContent=`All ${n}. Throw the wall.`;
+let cw,ch,cols,rows,cells=[],ox=0,oy=0,vx=0,vy=0,dn=null,zoom=1,moved=0,last=0;const mod=(a,b)=>((a%b)+b)%b,at2=(c,r)=>W[mod((c+r*17)*37,n)].id;
+const vids=Array.from({length:innerWidth<700?3:7},()=>Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'auto'}));
+const build=()=>{const w=Math.max(118,Math.min(214,innerWidth/7));cw=w+14;ch=w*16/9+14;cols=Math.ceil(innerWidth*1.35/cw)+2;rows=Math.ceil(wall.clientHeight*1.4/ch)+2;vids.forEach(v=>v.remove());
+sky.innerHTML=Array.from({length:cols*rows},()=>`<div class="cell" style="width:${w}px;height:${ch-14}px;margin:${-(ch-14)/2}px 0 0 ${-w/2}px"><img alt="" draggable="false"></div>`).join('');cells=[...sky.children].map((e,i)=>({e,m:e.firstChild,c:i%cols,r:Math.floor(i/cols),id:0,d:0}));place()};
+const place=()=>{const X=innerWidth*.6,Y=wall.clientHeight*.62,bc=Math.floor(ox/cw),br=Math.floor(oy/ch);for(const k of cells){const c=bc+k.c-(cols>>1),r=br+k.r-(rows>>1),x=c*cw-ox,y=r*ch-oy,a=x/X,b=y/Y,id=at2(c,r);k.d=a*a+b*b;
+if(id!==k.id){k.id=id;k.m.src=`i/${id}.jpg`;k.e.querySelector('video')?.remove()}
+k.e.style.transform=`translate3d(${(x*zoom).toFixed(1)}px,${(y*zoom).toFixed(1)}px,${(k.d*190-(1-zoom)*700).toFixed(1)}px) rotateY(${(-a*34).toFixed(1)}deg) rotateX(${(b*22).toFixed(1)}deg)`}};
+const live=()=>{const near=[...cells].sort((a,b)=>a.d-b.d).slice(0,vids.length),spare=vids.filter(v=>!near.some(k=>k.e===v.parentNode));for(const k of near)if(!k.e.querySelector('video')){const v=spare.pop();if(!v)break;v.src=`p/${k.id}.mp4`;k.e.append(v);say(v.play())}};
+fly=()=>{if(!dn){vx*=.955;vy*=.955;ox+=vx+(Math.abs(vx)<.5?.45:0);oy+=vy+(Math.abs(vy)<.5?.18:0)}const sp=Math.hypot(vx,vy);zoom+=((1-Math.min(.3,sp/130))-zoom)*.1;place();const t=performance.now();if(sp<5&&t-last>450){last=t;live()}};
+const on=v=>{if(wallOn===v)return;wallOn=v;vids.forEach(x=>v&&x.parentNode?say(x.play()):x.pause());if(v&&calm)place()};
+if('contentVisibility' in document.documentElement.style)wall.addEventListener('contentvisibilityautostatechange',e=>{if(e.target===wall)on(!e.skipped)});else{const wallIO=new IntersectionObserver(([e])=>on(e.isIntersecting),{rootMargin:'200px'});wallIO.observe(wall)}
+wall.addEventListener('pointerdown',e=>{if(raz)return;dn=[e.clientX,e.clientY];moved=0;vx=vy=0;wall.setPointerCapture(e.pointerId);wall.classList.add('grab')});
+wall.addEventListener('pointermove',e=>{if(!dn)return;const dx=dn[0]-e.clientX,dy=dn[1]-e.clientY;moved+=Math.abs(dx)+Math.abs(dy);ox+=dx;oy+=dy;vx=vx*.5+dx*.6;vy=vy*.5+dy*.6;dn=[e.clientX,e.clientY];if(calm)place()});
+const up=e=>{if(!dn)return;dn=null;wall.classList.remove('grab');};wall.addEventListener('click',e=>{if(moved<7){const far=c=>{const q=c.e.getBoundingClientRect();return Math.hypot(Math.max(q.left-e.clientX,0,e.clientX-q.right),Math.max(q.top-e.clientY,0,e.clientY-q.bottom))},k=cells.map(c=>[far(c),c]).sort((a,b)=>a[0]-b[0])[0][1];if(k)openId(k.id)}});wall.addEventListener('pointerup',up);wall.addEventListener('pointercancel',up);
+wall.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();if(calm){ox+=d[0]*cw;oy+=d[1]*ch;place()}else{vx+=d[0]*11;vy+=d[1]*11}}else if(e.key==='Enter')openId([...cells].sort((a,b)=>a.d-b.d)[0].id)});
+let rz,pw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==pw){pw=innerWidth;build();heal()}},200)});build()}
+// razor
+let raz=false,ac;const cuts=[],CUT='h1 span,h2,.big,.tile,.job,.mon,.tray button,.mail,.lead,.role,.screen,.nums p';
+const mode=v=>{raz=v;document.body.classList.toggle('raz',v);$('raz').setAttribute('aria-pressed',v);$('sel').setAttribute('aria-pressed',!v)};
+const snip=()=>{try{ac??=new AudioContext();const b=ac.createBuffer(1,ac.sampleRate*.09,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=2600;g.gain.value=.22;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}catch{}};
+const undo=()=>{const c=cuts.pop();if(c){c.p.forEach(x=>x.remove());c.el.style.visibility=c.el.style.display=''}$('undo').hidden=!cuts.length},heal=()=>{while(cuts.length)undo()};
+const slice=(el,cx,cy)=>{const host=(el.offsetParent||document.body).getBoundingClientRect(),W0=el.offsetWidth,H0=el.offsetHeight,sh=el._s||[0,0],x=cx-host.left-el.offsetLeft-sh[0],y=cy-host.top-el.offsetTop-sh[1],t=(Math.random()*44-22)*Math.PI/180,tall=H0>W0*1.2,a=tall?t:t+Math.PI/2.6*(Math.random()<.5?1:-1),dx=Math.cos(a),dy=Math.sin(a),L=4000,P=(u,v)=>`${x+dx*u-dy*v}px ${y+dy*u+dx*v}px`;
+const p=[-1,1].map(k=>{const q=document.createElement('div'),c=el.cloneNode(true);q.className='piece';q.setAttribute('aria-hidden','true');c.removeAttribute('id');c.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));
+if(!el.classList.contains('piece')){const cs=getComputedStyle(el);c.style.fontStretch=cs.fontStretch;c.style.fontSize=cs.fontSize;c.style.transition='none'}
+q.style.cssText=`left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${W0}px;height:${H0}px;clip-path:polygon(${P(-L,0)},${P(L,0)},${P(L,k*L)},${P(-L,k*L)});transform:${el.style.transform||'none'}`;
+const g=10+Math.random()*12,sl=(Math.random()*2-1)*14*k;q._s=[sh[0]-dy*k*g+dx*sl,sh[1]+dx*k*g+dy*sl];q._r=(el._r||0)+k*(1+Math.random()*4);c.style.transform='none';c.style.left=c.style.top='0';
+q.append(c);c.querySelectorAll('video').forEach((z,i)=>{const o=el.querySelectorAll('video')[i];z.muted=true;z.loop=true;if(o.currentTime)z.currentTime=o.currentTime;say(z.play())});if(c.matches('button,a'))c.tabIndex=-1;return q});
+p.forEach(q=>el.parentNode.append(q));if(el.classList.contains('piece'))el.style.display='none';else el.style.visibility='hidden';cuts.push({el,p});p[0].offsetWidth;p.forEach(q=>q.style.transform=`translate(${q._s[0]}px,${q._s[1]}px) rotate(${q._r}deg)`);
+$('undo').hidden=false;snip();if(!calm){const f=document.createElement('div');f.className='slash';f.style.cssText=`left:${cx}px;top:${cy}px;rotate:${a}rad`;document.body.append(f);f.animate([{scale:'0 1'},{scale:'1 1',opacity:1,offset:.35},{scale:'1 0',opacity:0}],260).onfinish=()=>f.remove()}};
+document.addEventListener('click',e=>{if(!raz||e.target.closest('.kit,[data-razor],dialog'))return;e.preventDefault();e.stopPropagation();let el=null;for(let x=e.target;x;x=x.parentElement)if(x.classList.contains('piece'))el=x;el??=e.target.closest(CUT);if(el&&cuts.length<60)slice(el,e.clientX,e.clientY)},true);
+$('raz').onclick=()=>mode(true);$('sel').onclick=()=>mode(false);$('undo').onclick=undo;document.querySelector('[data-razor]').onclick=()=>mode(!raz);
+addEventListener('keydown',e=>{if($('dlg').open||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==='z'&&cuts.length){e.preventDefault();undo()}else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){if(k==='c')mode(true);if(k==='v'||k==='escape')mode(false)}});
+draw();paint();
+}
+</script></body></html>
